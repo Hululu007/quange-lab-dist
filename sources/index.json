@@ -1,0 +1,248 @@
+{
+  "format": 2,
+  "generatedAt": "2026-12-02T10:52:49.790Z",
+  "modules": [
+    {
+      "id": "huangguo-video",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "ee0e481e84ba8dd6826b0f866b34a70b0c3861798f05ab8d975ed6e952627063",
+        "main.js": "d560e4cdb7fb85ae24302988fc533f0721b75b6585d22599093bf0643f664b1c",
+        "runtime.js": "351339f832d57b811387fbb238a7f6fd535344047f79b8f9c88d17e6f69e7dda"
+      }
+    },
+    {
+      "id": "huangguoai",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "fee8db8502fd6713df812491ec6719ebfde8b003efab044fcd712c6dba73eb0f",
+        "main.js": "aa206ddc68ecdc41e765dc5e76eb4e4f9b64e87c3236cc7a00b4f3e9bfa66d0b",
+        "runtime.js": "dd110cdf46fc7c64649fe2e39abca4ce3f41327be7afb1401ba2eb352747b4c4"
+      }
+    },
+    {
+      "id": "guipian",
+      "version": "1.0.1",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "3c3670cfebdc416f2648a618547515d19af63313b196b1c360efeaaedadd64a8",
+        "main.js": "cc20bf6dcb86fa42b2c3c76f233dcb9991585d4678c6d8fad5c426edcd5a252c",
+        "runtime.js": "7c9c280b7bce93de119be973a100c16338a45dd001ea5900ade320b3cb862e67"
+      }
+    },
+    {
+      "id": "ikanbot",
+      "version": "1.0.4",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "d6c094a4a31e95aaebca4986d9b55ee4b50db0b71e63c6907d5d075b83a276c2",
+        "main.js": "a70c0f1f0b0fe784d4b9b032a81b228f307dbb9dc13925d5764e881f297f828b",
+        "runtime.js": "a6cfc018b6685824d9e37296342178f890c96f8627479da0e0b099f3f53ed247"
+      }
+    },
+    {
+      "id": "jinguoduanju",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "328426a570addcdd803962eee4edc9e4595ce9459807a2da8a50bfc04d675666",
+        "main.js": "fd8076de2f7ea6d0738ef30a2f4005e0786bb248c14285fccc8c5d68f3198371",
+        "runtime.js": "4261692f8f41fe184e4742995060ba94ab625ada6b7e6211328206f2cf0a629b"
+      }
+    },
+    {
+      "id": "sorani",
+      "version": "1.0.1",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "2a7ad59c3396a894b6a1829034e40bc226208678e770dafe6f50eb0edf9bdf9b",
+        "main.js": "1281e5b325c12407e1e438556ad63251d95e71c137501d52e2d2f919a37d4eaf",
+        "runtime.js": "5f36fa58d32e8c7c125e7ad919ea0b80ccc3ca9b29043dad7c107e1e3aee0357"
+      }
+    },
+    {
+      "id": "hanxiaoquan",
+      "version": "1.0.1",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "0e4df821ae106434135d9697fe6f6bf26e4cc4b0f8f51811250f2ef850bf5d62",
+        "main.js": "fb5237db127315994456dac11bd392867cf3d24beab2cfc17f1d0b6cc2be6f05",
+        "runtime.js": "294f838d7a04ad61017af9021730905a5338ddfe943922ff51508e0ee3b752c6"
+      }
+    },
+    {
+      "id": "huangju",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "ef3b687935c9c1ce9ee048c92c0086fd7443f8d551c0d67f5fb353204e4c68a4",
+        "main.js": "4c65fbb9b5de28c4947299ed93fcbe5bdaa68f680e28a0b844ff88b5e7d087cb",
+        "runtime.js": "f0c165632b72cc8fa721d33524709367de7829d7f779b4895d92edc751774158"
+      }
+    },
+    {
+      "id": "dsd",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "011a74de3db2b69251d48a94fcbc565462074045adf739d1a753b4b9a6e4ddfa",
+        "main.js": "946ce14f29a487cd29040df98f12099be4ea3335e8f981cd56e8e28256db6911",
+        "runtime.js": "e035ab7b955b20e067a5b019c9cfbabc4e541358ca94622679a8321dd82cf2af"
+      }
+    },
+    {
+      "id": "yeguo",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "3ed94fda7f015e14cbac7be447d3b9d74cbf2ad14ee27ef8f7842f4ad54874d4",
+        "main.js": "93b9fe002ac2ba61bbdb08cddef98da8de62a989e2e20442db15021585b132e8",
+        "runtime.js": "d2a5fccf676f95cfe7cc2a65e887ef09055de6e019b400f5de268e6348d31143"
+      }
+    },
+    {
+      "id": "heitao",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "a5ea87f19137fdb4d770d249faae97dcda48b4c320ade9b59658b69f680897af",
+        "main.js": "5f59ad4e21da7d272ee1efd76fd21e18b9f640524006325a35f5d437147b75a1",
+        "runtime.js": "19d4f2d58bf5e2880fe9c542c59a42815a9a279c2a6847e34575c7b51a949b6d"
+      }
+    },
+    {
+      "id": "beabox",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "a9bad28677eefb7b454647c031694f2fb3d279dbde24a423d081349578d4928a",
+        "main.js": "8abbcd77fe341f4ba9eadf1fbcd9ebe7237d021e90fa89d67d83b8727997810f",
+        "runtime.js": "46aabccd7d5838a20fc6c2a4214aeeeb874fe5ba23dfe675756cb9433e78089e"
+      }
+    },
+    {
+      "id": "hanime1",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "d90efd95958760d8ab9d935a0f249e49f72625c8a475d5d584fa3a7028a54829",
+        "main.js": "83f225b94fcb40bccdfaa41aa28cf60530ee3b377ae3ffa7e358ce97c4aeade1",
+        "runtime.js": "39ee79a2237296bfe400cd5d1cee453fcb487c90f41cfcde86e8ff28a98c0883"
+      }
+    },
+    {
+      "id": "missav",
+      "version": "1.0.1",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "a3c81f5188a0c9ef00e46f0a30a045beab5b39493ba357d94b80718cb808e524",
+        "main.js": "06774ff7d89489bdd200efd1a224b82e750eca83da25a52ad12f6b8f95134681",
+        "runtime.js": "73bfc1129cc724871a15e3d7b7570ac551adb0edaf2eab46bae7e215d59cefd9"
+      }
+    },
+    {
+      "id": "lzzy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "89a15b46f0bfb322265a4732ab2dc545193ad1ae60956b93f9a651add4421d71",
+        "main.js": "008ba2c2249e0abef2159e1a49ffb11cc750f9b0b38da1cfab643dcadd590ed9",
+        "runtime.js": "bb2c7a78fbeb97acdadc9e3bb15b91b6bad2b6adecb09017c5e2f050da8935d3"
+      }
+    },
+    {
+      "id": "bfzy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "508e58d76444e4cb9b12889742764f06771cc6eaaa545b68b2bbd84b0028d54a",
+        "main.js": "f6a346202dc2ee9b3495f78f82147c80755cf816db4135a2edb125f5b8e5810c",
+        "runtime.js": "3d473d1beba5828af5a067202e47ef911ddc76674f9d820acbaac074d9c84cbf"
+      }
+    },
+    {
+      "id": "ffzy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "5dc7197472a921083d946588df1c958b0f6d966014a94fab9d6a0dbb6e42836f",
+        "main.js": "6fdfbcc0e47d84f4dd068291149a507a02a21b074b7ffe6dcd89a69cc964cc63",
+        "runtime.js": "1063d7cca3dbebd63c94a5bb95a64230aa6ed2eecc687a62289f3070243b2756"
+      }
+    },
+    {
+      "id": "jszy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "117074108bb78688b0f20f5f9221cb42338fbd22eb3e332f3d7113be51f26b75",
+        "main.js": "da835f410f5b9968fd3c10929024b4bcdaaae37d552fa6bddfd62b82a2dbf00c",
+        "runtime.js": "240bfa4ef7e29c5c80425184a281daa985d7698d8be1cf4aee044b8e57d615fe"
+      }
+    },
+    {
+      "id": "hnzy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "d0281457444e912ce871248f72845541d8f5823c5774dc4b4567d58bd8d04b37",
+        "main.js": "ea64accb972f5705bea89e115ad6452d10530cb3805cebee3e79b7946c67a301",
+        "runtime.js": "abedcd3e6145a16e9c97ed1dc076b689f5bbcac56045403de015d3d10b85d71e"
+      }
+    },
+    {
+      "id": "modu",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "d3629b1198d099b950b8bde6b9fb83b7f3f5e7ce582df4916d052fa52c6dd007",
+        "main.js": "72cf2d05957850410a5e6f332f7331f2034665a91e4383dbd8ca082988c60f89",
+        "runtime.js": "5a26235b61836c2991ecde75a66f4632cd486dd935ed2d58d0a8c34b8d51f82c"
+      }
+    },
+    {
+      "id": "zy360",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "b5a59fae943b6d220d29b10fa86b815ddb6c75c467d0083db660e89a8cff7d81",
+        "main.js": "70decd5b1558a21426b382f3da7fffb3baae5ecbafee018eb03fddeb3361c22b",
+        "runtime.js": "722fc0a51cb8912c3927ccf37a2f62bd13faef6367eed1ee22fc276f870a7f13"
+      }
+    },
+    {
+      "id": "hhzy",
+      "version": "1.0.0",
+      "adult": false,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "7ba568dd189391c26e6c4f4478a2a41f199abee896ddde18b751e26161ab54f4",
+        "main.js": "5bb47d2e66a75a650b320d79fd84ca99ba725fdf9b704d830d395710dab0cf7b",
+        "runtime.js": "a8a2d309023e90b80b448173eeb32409aa72020916a311badb91038dbf7ce9fd"
+      }
+    }
+  ]
+}
