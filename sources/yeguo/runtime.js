@@ -1,8 +1,8 @@
-let $as0 = "https://attract.ozfhbaep.cc";
+let $as0 = "https://attract.ztjhlfwt.cc";
 let $as1 = "https://ygdj15.com";
-let $as2 = ["https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
+let $as2 = ["https://attract.ozfhbaep.cc", "https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
 let $as3 = ["yeguo", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "attract.ozfhbaep.cc", "analyze.buxefaex.cc", "attract.vgbyziuz.cc", "delta.ygrwdsgt.cc", "yeguodj.com", "www.yeguodj.com"];
-let $as4 = [".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
+let $as4 = [".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc", ".ztjhlfwt.cc", ".ocdjlxow.cc", ".ubqrbeyu.cc"];
 let $as5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 let $as6 = ["theme", "setting", "background", "time", "recommend"];
 let $as7 = 60 * 60 * 1e3;

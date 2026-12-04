@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generatedAt": "2026-12-02T11:34:56.076Z",
+  "generatedAt": "2026-12-04T06:15:54.004Z",
   "modules": [
     {
       "id": "huangguo-video",
@@ -64,8 +64,8 @@
       "api": 1,
       "sha256": {
         "manifest.json": "2a7ad59c3396a894b6a1829034e40bc226208678e770dafe6f50eb0edf9bdf9b",
-        "main.js": "1281e5b325c12407e1e438556ad63251d95e71c137501d52e2d2f919a37d4eaf",
-        "runtime.js": "5f36fa58d32e8c7c125e7ad919ea0b80ccc3ca9b29043dad7c107e1e3aee0357"
+        "main.js": "90fcfe0075eb87b4f5d6291b40f1efcfc595895534907ba83a2719b9b3749c80",
+        "runtime.js": "cd9216d22e6c812e1816d67dbcaf0996dc7a6a1f68db32de3ac016988aba54d3"
       }
     },
     {
@@ -103,13 +103,13 @@
     },
     {
       "id": "yeguo",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "3ed94fda7f015e14cbac7be447d3b9d74cbf2ad14ee27ef8f7842f4ad54874d4",
-        "main.js": "93b9fe002ac2ba61bbdb08cddef98da8de62a989e2e20442db15021585b132e8",
-        "runtime.js": "d2a5fccf676f95cfe7cc2a65e887ef09055de6e019b400f5de268e6348d31143"
+        "manifest.json": "bfb07380d9a2eb4174712b18572b7df88468b145da263179a1d9fccc9f4c6e96",
+        "main.js": "bb465d6090e690b116be5bfd964fc9de727cd7b2da08d60286353dd561295fb6",
+        "runtime.js": "a5cde0d137042d90ea7a0809bdecc3f237a1ca88aa41da9f36ff238e558b436c"
       }
     },
     {
@@ -147,13 +147,13 @@
     },
     {
       "id": "missav",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "a3c81f5188a0c9ef00e46f0a30a045beab5b39493ba357d94b80718cb808e524",
-        "main.js": "06774ff7d89489bdd200efd1a224b82e750eca83da25a52ad12f6b8f95134681",
-        "runtime.js": "73bfc1129cc724871a15e3d7b7570ac551adb0edaf2eab46bae7e215d59cefd9"
+        "manifest.json": "538ccbde1642baaa7fd639c6a4fcde75a8f569cd1068fc5be11709492980f8e6",
+        "main.js": "54c91621e40ba6797508670b48590ac1b44c0765dccbf60b310477f232780cfc",
+        "runtime.js": "73b1b013619aa0c47df2f714f2a9f60ab0dcf4b110b625255226da8387037516"
       }
     },
     {
