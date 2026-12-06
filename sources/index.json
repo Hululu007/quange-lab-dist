@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generatedAt": "2026-12-04T08:32:53.326Z",
+  "generatedAt": "2026-12-06T04:48:07.740Z",
   "modules": [
     {
       "id": "huangguo-video",
@@ -15,13 +15,13 @@
     },
     {
       "id": "huangguoai",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "fee8db8502fd6713df812491ec6719ebfde8b003efab044fcd712c6dba73eb0f",
-        "main.js": "aa206ddc68ecdc41e765dc5e76eb4e4f9b64e87c3236cc7a00b4f3e9bfa66d0b",
-        "runtime.js": "dd110cdf46fc7c64649fe2e39abca4ce3f41327be7afb1401ba2eb352747b4c4"
+        "manifest.json": "78d116e320599f38927f4560a0ce951aaf4a36c93dc0f30961c949f8f999f238",
+        "main.js": "44f507c5b642cedab8e6224fcabfbe4265e5fb31373d118cd514d4ea79fa5088",
+        "runtime.js": "90d807874ff7eecdc84574bc43ce113557c6e7839590d4d6e7fe60c485fd3d89"
       }
     },
     {
@@ -59,13 +59,13 @@
     },
     {
       "id": "sorani",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "adult": false,
       "api": 1,
       "sha256": {
-        "manifest.json": "2a7ad59c3396a894b6a1829034e40bc226208678e770dafe6f50eb0edf9bdf9b",
-        "main.js": "90fcfe0075eb87b4f5d6291b40f1efcfc595895534907ba83a2719b9b3749c80",
-        "runtime.js": "cd9216d22e6c812e1816d67dbcaf0996dc7a6a1f68db32de3ac016988aba54d3"
+        "manifest.json": "819479010feb90051c5b1904113c1eb538c242653e0ad2d9e12f975d48f7cdce",
+        "main.js": "86a1ffffa9fa74e45165d1d5c9fc615d9925ca279d78c465b3709ab5f73b77d7",
+        "runtime.js": "881841b93c636210f1fb85a2dec68ab268782820c8ed5d09f82d94f544380728"
       }
     },
     {
@@ -107,9 +107,9 @@
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "bfb07380d9a2eb4174712b18572b7df88468b145da263179a1d9fccc9f4c6e96",
-        "main.js": "bb465d6090e690b116be5bfd964fc9de727cd7b2da08d60286353dd561295fb6",
-        "runtime.js": "a5cde0d137042d90ea7a0809bdecc3f237a1ca88aa41da9f36ff238e558b436c"
+        "manifest.json": "39c0fc0782f4d6283290b7b82ef9803e098430925b9ea56d916d7d5f740076ec",
+        "main.js": "ee9c7b3875d25d2e067b1c2b4d3ad96f17b9534e8ade89d95591f45250dc5ef3",
+        "runtime.js": "ecad6bbe852146741861f73af2cebe2c8953831c13d905d49c0dafe5fca78f04"
       }
     },
     {
@@ -151,9 +151,9 @@
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "538ccbde1642baaa7fd639c6a4fcde75a8f569cd1068fc5be11709492980f8e6",
-        "main.js": "54c91621e40ba6797508670b48590ac1b44c0765dccbf60b310477f232780cfc",
-        "runtime.js": "73b1b013619aa0c47df2f714f2a9f60ab0dcf4b110b625255226da8387037516"
+        "manifest.json": "48de422c1680192b7e2f506d40d891add2c30a724a3d4cfb5613d0587524a509",
+        "main.js": "6e4008d04b2fa1bd0a45a0491a5e4ed32f5d6b6782aa3060be244deef7326ed9",
+        "runtime.js": "e633f38a8506342ee5244ea2ae202cec6e7a69a415b2df3828b1a0a618fd37b4"
       }
     },
     {
@@ -242,6 +242,50 @@
         "manifest.json": "7ba568dd189391c26e6c4f4478a2a41f199abee896ddde18b751e26161ab54f4",
         "main.js": "5bb47d2e66a75a650b320d79fd84ca99ba725fdf9b704d830d395710dab0cf7b",
         "runtime.js": "a8a2d309023e90b80b448173eeb32409aa72020916a311badb91038dbf7ce9fd"
+      }
+    },
+    {
+      "id": "huangguo-old",
+      "version": "1.0.0",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "4453792710e2a8d661de20cd6cf869ed31daba993b594e7e66784bc95b6c75ca",
+        "main.js": "7cb1e3431c6dcb2371627b761ae1de4da87478f2d6cc0cf86098c77d4a1d94f0",
+        "runtime.js": "de591455d3a20d0f152979d6d7b3f48fb181ad3c2d8e8ffcadd595e18cfce3b9"
+      }
+    },
+    {
+      "id": "duanju-one",
+      "version": "1.0.0",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "551a90ba157ecccc2cd4954dc1ad6a447266e00913fa3e5129beb7bb8dc8f581",
+        "main.js": "12689c3a4e2f8ffb444767033f322373800c2ec57aaeaffc26d006de74bd4f40",
+        "runtime.js": "880f39134bf1f1ec96ab024eddcc1757f6a27afc31a23c77816b4b8467d6d396"
+      }
+    },
+    {
+      "id": "huangdou",
+      "version": "1.0.0",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "d58c2a7f69b764ebfef265cdd3693a5fd96b261c3938ad6c040d233bd27605d1",
+        "main.js": "c1c0aa9d54e1825acfd4411b58e634d58e131a1f0a7266df6d52fce7324aac26",
+        "runtime.js": "676262599c670bd67a275470dc38b4c67946d8dd1d73f8bcd7be15cf189dc8d6"
+      }
+    },
+    {
+      "id": "chaoliu",
+      "version": "1.0.9",
+      "adult": true,
+      "api": 1,
+      "sha256": {
+        "manifest.json": "c515430b6c0dd8adb80b275d86f78b4cf8f3b0a98d5fad3b887726e95bd810b1",
+        "main.js": "5170db1d7c33875dd9db0239645111b6c17ed8e3b69ac1b4a150dea1e7e75d79",
+        "runtime.js": "b987030ea7aa706eff5bb2a514080c01fd74112749c2e6dffaf07517de6b3c00"
       }
     }
   ]

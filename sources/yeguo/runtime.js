@@ -1,11 +1,11 @@
-let $as0 = "https://attract.ztjhlfwt.cc";
-let $as1 = "https://ygdj15.com";
-let $as2 = ["https://attract.ozfhbaep.cc", "https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
-let $as3 = ["yeguo", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "attract.ozfhbaep.cc", "analyze.buxefaex.cc", "attract.vgbyziuz.cc", "delta.ygrwdsgt.cc", "yeguodj.com", "www.yeguodj.com"];
-let $as4 = [".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc", ".ztjhlfwt.cc", ".ocdjlxow.cc", ".ubqrbeyu.cc"];
+let $as0 = "https://attract.mwfygywc.cc";
+let $as1 = "https://ygdj32.com";
+let $as2 = ["https://as.mwfygywc.cc", "https://anyway.mwfygywc.cc", "https://analyze.mwfygywc.cc", "https://attract.wgssxzmb.cc", "https://as.wgssxzmb.cc", "https://anyway.wgssxzmb.cc", "https://analyze.wgssxzmb.cc", "https://attract.ztjhlfwt.cc", "https://attract.ozfhbaep.cc", "https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
+let $as3 = ["yeguo", "attract.mwfygywc.cc", "as.mwfygywc.cc", "anyway.mwfygywc.cc", "analyze.mwfygywc.cc", "attract.wgssxzmb.cc", "as.wgssxzmb.cc", "anyway.wgssxzmb.cc", "analyze.wgssxzmb.cc", "yeguodj.com", "www.yeguodj.com", "ygdj32.com", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "delta.ygrwdsgt.cc", "attract.ztjhlfwt.cc"];
+let $as4 = [".mwfygywc.cc", ".wgssxzmb.cc", ".ukbitjmg.cc", ".ztjhlfwt.cc", ".ocdjlxow.cc", ".ubqrbeyu.cc", ".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
 let $as5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 let $as6 = ["theme", "setting", "background", "time", "recommend"];
-let $as7 = 60 * 60 * 1e3;
+let $as7 = 12 * 60 * 60 * 1e3;
 let $as8 = "\u91CE\u679C";
 let $as9 = "\u91CE\u679C\u63A5\u53E3\u54CD\u5E94\u6821\u9A8C\u6216\u89E3\u7801\u5931\u8D25";
 let $as10 = /^[1-9][0-9]{0,17}$/;
@@ -570,6 +570,9 @@ function discoverConfigurationAt(site) {
   if ($as126 === "") {
     $as126 = scriptApiBase($as130, $as128);
   }
+  if ($as126 === "" && $as128 !== "") {
+    $as126 = validApiBase($as128 + "/api.php").base;
+  }
   let $as131 = allMatches($as11, $as130, 64).map((match, index) => ({
     match,
     index
@@ -650,338 +653,382 @@ function discoverConfiguration() {
   }
   throw joinedError("\u91CE\u679C\u7EBF\u8DEF\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5", $as142);
 }
+function storedAccess() {
+  let $as147;
+  try {
+    $as147 = host.loadState("access");
+  } catch ($as148) {
+    return null;
+  }
+  if (typeof $as147 !== "string" || $as147 === "") {
+    return null;
+  }
+  try {
+    let $as149 = JSON.parse($as147);
+    if (!isRecord($as149) || typeof $as149.savedAt !== "number" || !isRecord($as149.access)) {
+      return null;
+    }
+    let $as150 = Date.now() - $as149.savedAt;
+    return $as150 < 0 || $as150 >= $as7 ? null : $as149.access;
+  } catch ($as151) {
+    return null;
+  }
+}
+function rememberAccess(access) {
+  host.cacheSet("access", JSON.stringify(access), $as7);
+  try {
+    host.saveState("access", JSON.stringify({
+      savedAt: Date.now(),
+      access
+    }));
+  } catch ($as152) {
+    return;
+  }
+}
 function configuration() {
-  let $as147 = host.cacheGet("access");
-  if ($as147 !== null) {
-    return JSON.parse($as147);
+  let $as153 = host.cacheGet("access");
+  if ($as153 !== null) {
+    return JSON.parse($as153);
+  }
+  let $as154 = storedAccess();
+  if ($as154 !== null) {
+    host.cacheSet("access", JSON.stringify($as154), $as7);
+    return $as154;
   }
   return host.exclusive(() => {
-    let $as148 = host.cacheGet("access");
-    if ($as148 !== null) {
-      return JSON.parse($as148);
+    let $as155 = host.cacheGet("access");
+    if ($as155 !== null) {
+      return JSON.parse($as155);
     }
-    let $as149 = discoverConfiguration();
-    host.cacheSet("access", JSON.stringify($as149), $as7);
-    return $as149;
+    let $as156 = discoverConfiguration();
+    rememberAccess($as156);
+    return $as156;
   });
 }
 function siteUrl() {
-  let $as150 = host.cacheGet("access");
-  let $as151 = $as150 === null ? null : JSON.parse($as150);
-  return $as151 !== null && $as151.site !== "" ? $as151.site : $as0;
+  let $as157 = host.cacheGet("access");
+  if ($as157 !== null) {
+    let $as159 = JSON.parse($as157);
+    return $as159 !== null && $as159.site !== "" ? $as159.site : $as0;
+  }
+  let $as158 = storedAccess();
+  return $as158 !== null && $as158.site !== "" ? $as158.site : $as0;
 }
 function decodeObject(text) {
-  let $as152;
+  let $as160;
   try {
-    $as152 = JSON.parse(host.preserveIntegers(text));
-  } catch ($as153) {
+    $as160 = JSON.parse(host.preserveIntegers(text));
+  } catch ($as161) {
     return null;
   }
-  return isRecord($as152) ? $as152 : null;
+  return isRecord($as160) ? $as160 : null;
 }
 function responseSignature(envelope, signKey) {
-  let $as154 = [];
-  for (let $as157 of Object.keys(envelope).sort()) {
-    let $as158 = envelope[$as157];
-    if ($as157 === "sign" || $as157 === "_ver" || $as158 === null) {
+  let $as162 = [];
+  for (let $as165 of Object.keys(envelope).sort()) {
+    let $as166 = envelope[$as165];
+    if ($as165 === "sign" || $as165 === "_ver" || $as166 === null) {
       continue;
     }
-    let $as159;
-    if (typeof $as158 === "string") {
-      $as159 = $as158;
-    } else if (typeof $as158 === "number" || typeof $as158 === "boolean") {
-      $as159 = String($as158);
+    let $as167;
+    if (typeof $as166 === "string") {
+      $as167 = $as166;
+    } else if (typeof $as166 === "number" || typeof $as166 === "boolean") {
+      $as167 = String($as166);
     } else {
       return null;
     }
-    if ($as157 === "data") {
-      $as159 = $as159.replace(/ /g, "+");
+    if ($as165 === "data") {
+      $as167 = $as167.replace(/ /g, "+");
     }
-    $as154.push($as157 + "=" + $as159);
+    $as162.push($as165 + "=" + $as167);
   }
-  let $as155 = host.utf8Encode($as154.join("&"));
-  let $as156 = new Uint8Array($as155.length + signKey.length);
-  $as156.set($as155, 0);
-  $as156.set(signKey, $as155.length);
-  return host.hexEncode(host.md5(host.hexEncode(host.sha256($as156))));
+  let $as163 = host.utf8Encode($as162.join("&"));
+  let $as164 = new Uint8Array($as163.length + signKey.length);
+  $as164.set($as163, 0);
+  $as164.set(signKey, $as163.length);
+  return host.hexEncode(host.md5(host.hexEncode(host.sha256($as164))));
 }
 function unpad(data) {
-  let $as160 = data.length > 0 ? data[data.length - 1] : 0;
-  if (data.length === 0 || data.length % 16 !== 0 || $as160 === 0 || $as160 > 16) {
+  let $as168 = data.length > 0 ? data[data.length - 1] : 0;
+  if (data.length === 0 || data.length % 16 !== 0 || $as168 === 0 || $as168 > 16) {
     return null;
   }
-  for (let $as161 = data.length - $as160; $as161 < data.length; $as161++) {
-    if (data[$as161] !== $as160) {
+  for (let $as169 = data.length - $as168; $as169 < data.length; $as169++) {
+    if (data[$as169] !== $as168) {
       return null;
     }
   }
-  return data.subarray(0, data.length - $as160);
+  return data.subarray(0, data.length - $as168);
 }
 function decodeResponse(body, access) {
-  let $as162 = decodeObject(body);
-  if ($as162 === null) {
+  let $as170 = decodeObject(body);
+  if ($as170 === null) {
     return null;
   }
-  let $as163 = mapString($as162, "sign");
-  if ($as163 !== "" && responseSignature($as162, host.hexDecode(access.signKey)) !== $as163.toLowerCase()) {
+  let $as171 = mapString($as170, "sign");
+  if ($as171 !== "" && responseSignature($as170, host.hexDecode(access.signKey)) !== $as171.toLowerCase()) {
     return null;
   }
-  if (typeof $as162.data !== "string") {
-    return $as162;
+  if (typeof $as170.data !== "string") {
+    return $as170;
   }
-  let $as164;
+  let $as172;
   try {
-    $as164 = host.base64Decode($as162.data.trim().replace(/ /g, "+"));
-  } catch ($as166) {
+    $as172 = host.base64Decode($as170.data.trim().replace(/ /g, "+"));
+  } catch ($as174) {
     return null;
   }
-  if ($as164.length === 0 || $as164.length % 16 !== 0) {
+  if ($as172.length === 0 || $as172.length % 16 !== 0) {
     return null;
   }
-  let $as165 = unpad(host.aesCbcDecrypt(host.hexDecode(access.key), host.hexDecode(access.iv), $as164));
-  return $as165 === null ? null : decodeObject(host.utf8Decode($as165));
+  let $as173 = unpad(host.aesCbcDecrypt(host.hexDecode(access.key), host.hexDecode(access.iv), $as172));
+  return $as173 === null ? null : decodeObject(host.utf8Decode($as173));
 }
 function call(route, parameters) {
-  for (let $as167 = 0; $as167 < 2; $as167++) {
-    let $as168 = configuration();
-    let $as169 = {
+  for (let $as175 = 0; $as175 < 2; $as175++) {
+    let $as176 = configuration();
+    let $as177 = {
       bundleId: "com.pwa.mater",
       version: "1.3.2",
       oauth_type: "web",
       language: "zh",
       via: "pwa",
-      oauth_id: $as168.identifier,
-      trace_id: $as168.identifier,
+      oauth_id: $as176.identifier,
+      trace_id: $as176.identifier,
       token: ""
     };
-    Object.assign($as169, parameters);
-    let $as170 = route === "/api/home/contentOptions" ? "GET" : "POST";
-    let $as171 = $as168.base + route;
-    let $as172 = firstNonEmpty($as168.site, $as0);
-    let $as173 = {
+    Object.assign($as177, parameters);
+    let $as178 = route === "/api/home/contentOptions" ? "GET" : "POST";
+    let $as179 = $as176.base + route;
+    let $as180 = firstNonEmpty($as176.site, $as0);
+    let $as181 = {
       "User-Agent": $as5,
       Accept: "application/json, text/plain, */*",
-      Origin: $as172,
-      Referer: $as172 + "/"
+      Origin: $as180,
+      Referer: $as180 + "/"
     };
-    let $as174 = {
-      method: $as170,
-      url: $as171,
-      headers: $as173,
+    let $as182 = {
+      method: $as178,
+      url: $as179,
+      headers: $as181,
       limit: 8 << 20,
       timeoutMs: 3e4,
       direct: true,
       followRedirects: true
     };
-    if ($as170 === "GET") {
-      $as174.url = $as171 + "?" + encodeQuery($as169);
+    if ($as178 === "GET") {
+      $as182.url = $as179 + "?" + encodeQuery($as177);
     } else {
-      $as173["Content-Type"] = "application/x-www-form-urlencoded";
-      $as174.body = encodeQuery($as169);
+      $as181["Content-Type"] = "application/x-www-form-urlencoded";
+      $as182.body = encodeQuery($as177);
     }
-    let $as175 = host.fetch($as174);
-    let $as176 = decodeResponse($as175.body, $as168);
-    if ($as176 === null) {
-      if ($as167 === 0) {
-        if (host.cacheGet("access") === JSON.stringify($as168)) {
+    let $as183 = host.fetch($as182);
+    let $as184 = decodeResponse($as183.body, $as176);
+    if ($as184 === null) {
+      if ($as175 === 0) {
+        if (host.cacheGet("access") === JSON.stringify($as176)) {
           host.cacheSet("access", null, 0);
+          try {
+            host.saveState("access", "");
+          } catch ($as186) {}
         }
         continue;
       }
       throw new Error($as9);
     }
-    let $as177 = mapString($as176, "status");
-    if ($as177 !== "1") {
-      if ($as177 === "-1") {
+    let $as185 = mapString($as184, "status");
+    if ($as185 !== "1") {
+      if ($as185 === "-1") {
         throw new Error("\u91CE\u679C\u5F53\u524D\u5185\u5BB9\u9700\u8981\u7AD9\u6E90\u6388\u6743");
       }
-      throw new Error("\u91CE\u679C\u8BF7\u6C42\u672A\u5B8C\u6210\uFF1A" + (truncate(cleanText(mapString($as176, "msg")), 180) || "\u8BF7\u7A0D\u540E\u91CD\u8BD5"));
+      throw new Error("\u91CE\u679C\u8BF7\u6C42\u672A\u5B8C\u6210\uFF1A" + (truncate(cleanText(mapString($as184, "msg")), 180) || "\u8BF7\u7A0D\u540E\u91CD\u8BD5"));
     }
-    if (!isRecord($as176.data)) {
+    if (!isRecord($as184.data)) {
       throw new Error("\u91CE\u679C\u8FD4\u56DE\u7684\u6570\u636E\u683C\u5F0F\u65E0\u6548");
     }
-    return $as176.data;
+    return $as184.data;
   }
   throw new Error($as9);
 }
 function dramaFromRow(row, site) {
-  let $as178 = mapString(row, "video_id", "id");
-  let $as179 = mapString(row, "title");
-  if (!$as10.test($as178) || $as179 === "") {
+  let $as187 = mapString(row, "video_id", "id");
+  let $as188 = mapString(row, "title");
+  if (!$as10.test($as187) || $as188 === "") {
     throw new Error("\u91CE\u679C\u5267\u96C6\u8D44\u6599\u4E0D\u5B8C\u6574");
   }
-  let $as180 = 0;
-  for (let $as187 of ["episode_count", "episodes", "total_serial"]) {
-    let $as188 = webInteger(row[$as187], 1e5);
-    if ($as188.valid) {
-      $as180 = Math.max($as180, $as188.value);
+  let $as189 = 0;
+  for (let $as196 of ["episode_count", "episodes", "total_serial"]) {
+    let $as197 = webInteger(row[$as196], 1e5);
+    if ($as197.valid) {
+      $as189 = Math.max($as189, $as197.value);
     }
   }
-  let $as181 = mapString(row, "serialize_status");
-  let $as182 = [];
+  let $as190 = mapString(row, "serialize_status");
+  let $as191 = [];
   if (Array.isArray(row.tags)) {
-    for (let $as189 of row.tags) {
-      if (typeof $as189 === "string" && $as182.length < 32) {
-        let $as190 = $as189.trim();
-        if ($as190 !== "" && Array.from($as190).length <= 48 && !$as182.includes($as190)) {
-          $as182.push($as190);
+    for (let $as198 of row.tags) {
+      if (typeof $as198 === "string" && $as191.length < 32) {
+        let $as199 = $as198.trim();
+        if ($as199 !== "" && Array.from($as199).length <= 48 && !$as191.includes($as199)) {
+          $as191.push($as199);
         }
       }
     }
   }
-  let $as183 = coverAddress(row.cover, site + "/");
-  let $as184 = truncate(mapString(row, "description"), 12e3);
-  let $as185 = {
-    id: host.dramaId($as178),
+  let $as192 = coverAddress(row.cover, site + "/");
+  let $as193 = truncate(mapString(row, "description"), 12e3);
+  let $as194 = {
+    id: host.dramaId($as187),
     source: host.source,
-    sourceId: $as178,
-    title: truncate($as179, 512),
-    name: truncate($as179, 512),
-    desc: $as184,
-    intro: $as184,
-    cover: $as183,
-    coverUrl: $as183,
-    episodeCount: $as180,
-    totalEpisode: $as180,
+    sourceId: $as187,
+    title: truncate($as188, 512),
+    name: truncate($as188, 512),
+    desc: $as193,
+    intro: $as193,
+    cover: $as192,
+    coverUrl: $as192,
+    episodeCount: $as189,
+    totalEpisode: $as189,
     categoryName: "\u77ED\u5267",
     channelName: $as8,
     views: normalizeViews(mapString(row, "play_count", "play_count_text")),
     onlineDate: releaseDate(mapString(row, "published_at", "created_at"))
   };
-  if ($as182.length > 0) {
-    $as185.tags = $as182;
+  if ($as191.length > 0) {
+    $as194.tags = $as191;
   }
-  if ($as181 === "1") {
-    $as185.releaseStatus = "ongoing";
-  } else if ($as181 === "2") {
-    $as185.releaseStatus = "finished";
+  if ($as190 === "1") {
+    $as194.releaseStatus = "ongoing";
+  } else if ($as190 === "2") {
+    $as194.releaseStatus = "finished";
   }
-  let $as186 = flagOf(row.is_vip);
-  if ($as186.known) {
-    $as185.vip = $as186.value;
+  let $as195 = flagOf(row.is_vip);
+  if ($as195.known) {
+    $as194.vip = $as195.value;
   }
-  return $as185;
+  return $as194;
 }
 function fetchCatalogPage(page, category, query) {
   if (page < 1 || page > 1e6 || byteLength(query) > 1024 || category !== "" && !validCategory(category)) {
     throw new Error("\u91CE\u679C\u76EE\u5F55\u67E5\u8BE2\u53C2\u6570\u65E0\u6548");
   }
-  let $as191 = "/api/theater/exploreList";
-  let $as192 = {
+  let $as200 = "/api/theater/exploreList";
+  let $as201 = {
     page: String(page),
     limit: "20"
   };
   if (query !== "") {
-    $as191 = "/api/search/result";
-    $as192.keyword = query;
-    $as192.tab = "video";
+    $as200 = "/api/search/result";
+    $as201.keyword = query;
+    $as201.tab = "video";
   } else if (category !== "") {
-    let $as204 = category.indexOf(":");
-    $as192[category.slice(0, $as204)] = category.slice($as204 + 1);
+    let $as213 = category.indexOf(":");
+    $as201[category.slice(0, $as213)] = category.slice($as213 + 1);
   }
-  let $as193 = call($as191, $as192);
-  let $as194 = $as193.list;
-  if (!Array.isArray($as194) || $as194.length > 500) {
+  let $as202 = call($as200, $as201);
+  let $as203 = $as202.list;
+  if (!Array.isArray($as203) || $as203.length > 500) {
     throw new Error("\u91CE\u679C\u76EE\u5F55\u683C\u5F0F\u65E0\u6548");
   }
-  let $as195 = webInteger(firstPresent($as193, "page", "page_num", "pageNum", "current_page", "currentPage"), 1e6);
-  if ($as195.valid && $as195.value !== page) {
+  let $as204 = webInteger(firstPresent($as202, "page", "page_num", "pageNum", "current_page", "currentPage"), 1e6);
+  if ($as204.valid && $as204.value !== page) {
     throw new Error("\u91CE\u679C\u5206\u9875\u4FE1\u606F\u65E0\u6548\uFF0C\u8BF7\u91CD\u8BD5");
   }
-  let $as196 = webInteger(firstPresent($as193, "limit", "page_size", "pageSize", "per_page", "perPage"), 500);
-  let $as197 = $as196.value;
-  if (!$as196.valid || $as197 < 1 || $as197 < $as194.length) {
-    $as197 = $as194.length;
+  let $as205 = webInteger(firstPresent($as202, "limit", "page_size", "pageSize", "per_page", "perPage"), 500);
+  let $as206 = $as205.value;
+  if (!$as205.valid || $as206 < 1 || $as206 < $as203.length) {
+    $as206 = $as203.length;
   }
-  let $as198 = webInteger(firstPresent($as193, "total", "total_count", "totalCount"), 1e8);
-  let $as199 = $as198.valid && $as198.value >= $as194.length;
-  let $as200 = $as197 > 0 && $as194.length >= $as197;
-  if ($as199 && $as197 > 0) {
-    $as200 = page < Math.ceil($as198.value / $as197);
+  let $as207 = webInteger(firstPresent($as202, "total", "total_count", "totalCount"), 1e8);
+  let $as208 = $as207.valid && $as207.value >= $as203.length;
+  let $as209 = $as206 > 0 && $as203.length >= $as206;
+  if ($as208 && $as206 > 0) {
+    $as209 = page < Math.ceil($as207.value / $as206);
   }
-  if ($as193.has_more !== void 0 && $as193.has_more !== null) {
-    let $as205 = flagOf($as193.has_more);
-    if (!$as205.known) {
+  if ($as202.has_more !== void 0 && $as202.has_more !== null) {
+    let $as214 = flagOf($as202.has_more);
+    if (!$as214.known) {
       throw new Error("\u91CE\u679C\u5206\u9875\u4FE1\u606F\u65E0\u6548\uFF0C\u8BF7\u91CD\u8BD5");
     }
-    $as200 = $as205.value;
+    $as209 = $as214.value;
   }
-  if ($as200 && $as194.length === 0) {
+  if ($as209 && $as203.length === 0) {
     throw new Error("\u91CE\u679C\u672A\u8FD4\u56DE\u5E94\u6709\u7684\u76EE\u5F55\u9875\uFF0C\u8BF7\u91CD\u8BD5");
   }
-  let $as201 = siteUrl();
-  let $as202 = [];
-  let $as203 = /* @__PURE__ */new Set();
-  for (let $as206 of $as194) {
-    let $as207 = dramaFromRow(isRecord($as206) ? $as206 : {}, $as201);
-    if ($as203.has($as207.id)) {
+  let $as210 = siteUrl();
+  let $as211 = [];
+  let $as212 = /* @__PURE__ */new Set();
+  for (let $as215 of $as203) {
+    let $as216 = dramaFromRow(isRecord($as215) ? $as215 : {}, $as210);
+    if ($as212.has($as216.id)) {
       throw new Error("\u91CE\u679C\u76EE\u5F55\u5305\u542B\u91CD\u590D\u5267\u96C6");
     }
-    $as203.add($as207.id);
-    $as202.push($as207);
+    $as212.add($as216.id);
+    $as211.push($as216);
   }
   return {
-    items: $as202,
-    hasMore: $as200
+    items: $as211,
+    hasMore: $as209
   };
 }
 function episodePage(site, id, episode) {
-  let $as208 = site + "/drama/video/" + id + "/";
+  let $as217 = site + "/drama/video/" + id + "/";
   if (episode > 1) {
-    $as208 += "ep-" + episode + "/";
+    $as217 += "ep-" + episode + "/";
   }
-  return $as208;
+  return $as217;
 }
 function mediaQuality(resolution) {
-  let $as209 = resolution.toLowerCase().split("x");
-  if ($as209.length !== 2) {
+  let $as218 = resolution.toLowerCase().split("x");
+  if ($as218.length !== 2) {
     return 0;
   }
-  let $as210 = webInteger($as209[0], 16384);
-  let $as211 = webInteger($as209[1], 16384);
-  if (!$as210.valid || !$as211.valid || $as210.value < 1 || $as211.value < 1) {
+  let $as219 = webInteger($as218[0], 16384);
+  let $as220 = webInteger($as218[1], 16384);
+  if (!$as219.valid || !$as220.valid || $as219.value < 1 || $as220.value < 1) {
     return 0;
   }
-  return Math.min($as210.value, $as211.value);
+  return Math.min($as219.value, $as220.value);
 }
 module.exports = {
   validCategory,
   categories() {
-    let $as212 = call("/api/home/contentOptions", {});
-    let $as213 = $as212.video_filter;
-    if (!isRecord($as213)) {
+    let $as221 = call("/api/home/contentOptions", {});
+    let $as222 = $as221.video_filter;
+    if (!isRecord($as222)) {
       throw new Error("\u91CE\u679C\u5206\u7C7B\u6570\u636E\u683C\u5F0F\u65E0\u6548");
     }
-    let $as214 = [];
-    let $as215 = /* @__PURE__ */new Set();
-    for (let $as216 of $as6) {
-      let $as217 = $as213[$as216];
-      let $as218 = isRecord($as217) && Array.isArray($as217.list) ? $as217.list : [];
-      if ($as218.length > 300) {
+    let $as223 = [];
+    let $as224 = /* @__PURE__ */new Set();
+    for (let $as225 of $as6) {
+      let $as226 = $as222[$as225];
+      let $as227 = isRecord($as226) && Array.isArray($as226.list) ? $as226.list : [];
+      if ($as227.length > 300) {
         throw new Error("\u91CE\u679C\u5206\u7C7B\u6761\u76EE\u8FC7\u591A");
       }
-      for (let $as219 of $as218) {
-        let $as220 = isRecord($as219) ? $as219 : {};
-        let $as221 = mapString($as220, "value");
-        let $as222 = mapString($as220, "name");
-        if ($as221 === "0") {
+      for (let $as228 of $as227) {
+        let $as229 = isRecord($as228) ? $as228 : {};
+        let $as230 = mapString($as229, "value");
+        let $as231 = mapString($as229, "name");
+        if ($as230 === "0") {
           continue;
         }
-        let $as223 = $as216 + ":" + $as221;
-        if (!validCategory($as223) || $as222 === "" || Array.from($as222).length > 48 || $as215.has($as223)) {
+        let $as232 = $as225 + ":" + $as230;
+        if (!validCategory($as232) || $as231 === "" || Array.from($as231).length > 48 || $as224.has($as232)) {
           throw new Error("\u91CE\u679C\u5206\u7C7B\u6570\u636E\u5305\u542B\u65E0\u6548\u6216\u91CD\u590D\u6761\u76EE");
         }
-        $as215.add($as223);
-        $as214.push({
-          id: $as223,
-          name: $as222
+        $as224.add($as232);
+        $as223.push({
+          id: $as232,
+          name: $as231
         });
       }
     }
-    if ($as214.length === 0) {
+    if ($as223.length === 0) {
       throw new Error("\u91CE\u679C\u6682\u672A\u8FD4\u56DE\u5206\u7C7B");
     }
-    return $as214;
+    return $as223;
   },
   catalogPage(page, category) {
     return fetchCatalogPage(page, category, "");
@@ -993,110 +1040,110 @@ module.exports = {
     if (!$as10.test(sourceId)) {
       throw new Error("\u91CE\u679C\u5267\u96C6 ID \u65E0\u6548");
     }
-    let $as224 = call("/api/playlet/detail", {
+    let $as233 = call("/api/playlet/detail", {
       video_id: sourceId,
       id: sourceId,
       episode_id: "0",
       related_limit: "0"
     });
-    let $as225 = siteUrl();
-    let $as226 = dramaFromRow($as224, $as225);
-    if ($as226.sourceId !== sourceId) {
+    let $as234 = siteUrl();
+    let $as235 = dramaFromRow($as233, $as234);
+    if ($as235.sourceId !== sourceId) {
       throw new Error("\u91CE\u679C\u8BE6\u60C5\u4E0E\u8BF7\u6C42\u5267\u96C6\u4E0D\u7B26");
     }
-    let $as227 = $as224.episodes;
-    if (!Array.isArray($as227) || $as227.length > 1e4) {
+    let $as236 = $as233.episodes;
+    if (!Array.isArray($as236) || $as236.length > 1e4) {
       throw new Error("\u91CE\u679C\u5206\u96C6\u76EE\u5F55\u683C\u5F0F\u65E0\u6548");
     }
-    let $as228 = [];
-    let $as229 = /* @__PURE__ */new Set();
-    let $as230 = /* @__PURE__ */new Set();
-    for (let $as231 of $as227) {
-      let $as232 = isRecord($as231) ? $as231 : {};
-      if (flagOf($as232.is_adv).value) {
+    let $as237 = [];
+    let $as238 = /* @__PURE__ */new Set();
+    let $as239 = /* @__PURE__ */new Set();
+    for (let $as240 of $as236) {
+      let $as241 = isRecord($as240) ? $as240 : {};
+      if (flagOf($as241.is_adv).value) {
         continue;
       }
-      let $as233 = mapString($as232, "id");
-      let $as234 = webInteger($as232.sort, 1e5);
-      if (!$as10.test($as233) || !$as234.valid || $as234.value < 1 || $as229.has($as233) || $as230.has($as234.value)) {
+      let $as242 = mapString($as241, "id");
+      let $as243 = webInteger($as241.sort, 1e5);
+      if (!$as10.test($as242) || !$as243.valid || $as243.value < 1 || $as238.has($as242) || $as239.has($as243.value)) {
         throw new Error("\u91CE\u679C\u5206\u96C6\u7F16\u53F7\u65E0\u6548\u6216\u91CD\u590D\uFF0C\u8BF7\u5237\u65B0\u8BE6\u60C5");
       }
-      $as229.add($as233);
-      $as230.add($as234.value);
-      $as228.push({
-        id: host.chapterId(sourceId, $as233),
+      $as238.add($as242);
+      $as239.add($as243.value);
+      $as237.push({
+        id: host.chapterId(sourceId, $as242),
         source: host.source,
-        title: truncate(firstNonEmpty(mapString($as232, "title"), "\u7B2C " + $as234.value + " \u96C6"), 256),
-        currentEpisode: $as234.value,
-        videoUrl: "yeguo-play://" + $as233,
-        pageUrl: episodePage($as225, sourceId, $as234.value),
-        referer: $as225 + "/"
+        title: truncate(firstNonEmpty(mapString($as241, "title"), "\u7B2C " + $as243.value + " \u96C6"), 256),
+        currentEpisode: $as243.value,
+        videoUrl: "yeguo-play://" + $as242,
+        pageUrl: episodePage($as234, sourceId, $as243.value),
+        referer: $as234 + "/"
       });
     }
-    $as228.sort((left, right) => left.currentEpisode - right.currentEpisode);
+    $as237.sort((left, right) => left.currentEpisode - right.currentEpisode);
     return {
-      drama: $as226,
-      chapters: $as228
+      drama: $as235,
+      chapters: $as237
     };
   },
   resolveMedia(task) {
-    let $as235 = "\u91CE\u679C\u64AD\u653E\u5206\u96C6\u4FE1\u606F\u65E0\u6548\uFF0C\u8BF7\u5237\u65B0\u8BE6\u60C5";
-    let $as236 = task.dramaId.trim();
-    let $as237 = $as236.indexOf(":");
-    let $as238 = $as237 < 0 ? "" : $as236.slice($as237 + 1).trim();
-    let $as239 = host.chapterId($as238, "");
-    if ($as237 < 0 || $as236.slice(0, $as237).trim().toLowerCase() !== host.source || !$as10.test($as238) || !task.chapter.id.startsWith($as239)) {
-      throw new Error($as235);
+    let $as244 = "\u91CE\u679C\u64AD\u653E\u5206\u96C6\u4FE1\u606F\u65E0\u6548\uFF0C\u8BF7\u5237\u65B0\u8BE6\u60C5";
+    let $as245 = task.dramaId.trim();
+    let $as246 = $as245.indexOf(":");
+    let $as247 = $as246 < 0 ? "" : $as245.slice($as246 + 1).trim();
+    let $as248 = host.chapterId($as247, "");
+    if ($as246 < 0 || $as245.slice(0, $as246).trim().toLowerCase() !== host.source || !$as10.test($as247) || !task.chapter.id.startsWith($as248)) {
+      throw new Error($as244);
     }
-    let $as240 = task.chapter.id.slice($as239.length);
-    if (!$as10.test($as240)) {
+    let $as249 = task.chapter.id.slice($as248.length);
+    if (!$as10.test($as249)) {
       throw new Error("\u91CE\u679C\u64AD\u653E\u5206\u96C6 ID \u65E0\u6548");
     }
-    let $as241 = call("/api/playlet/play", {
-      playlet_id: $as238,
-      video_id: $as238,
-      episode_id: $as240
+    let $as250 = call("/api/playlet/play", {
+      playlet_id: $as247,
+      video_id: $as247,
+      episode_id: $as249
     });
-    if (mapString($as241, "playlet_id") !== $as238 || mapString($as241, "id") !== $as240) {
+    if (mapString($as250, "playlet_id") !== $as247 || mapString($as250, "id") !== $as249) {
       throw new Error("\u91CE\u679C\u8FD4\u56DE\u7684\u64AD\u653E\u5730\u5740\u4E0E\u8BF7\u6C42\u5206\u96C6\u4E0D\u7B26");
     }
-    if (flagOf($as241.is_adv).value) {
+    if (flagOf($as250.is_adv).value) {
       throw new Error("\u91CE\u679C\u672A\u8FD4\u56DE\u8BE5\u96C6\u6B63\u7247\uFF0C\u8BF7\u91CD\u8BD5");
     }
-    let $as242 = webInteger($as241.episode_sort, 1e5);
-    if (!$as242.valid || $as242.value < 1) {
+    let $as251 = webInteger($as250.episode_sort, 1e5);
+    if (!$as251.valid || $as251.value < 1) {
       throw new Error("\u91CE\u679C\u64AD\u653E\u5206\u96C6\u7F16\u53F7\u65E0\u6548");
     }
-    let $as243 = episodePage(siteUrl(), $as238, $as242.value);
-    let $as244 = mediaQuality(mapString($as241, "resolution"));
-    let $as245 = mapString($as241, "episode_duration");
-    let $as246 = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test($as245) ? Number($as245) : NaN;
-    let $as247 = [];
-    for (let $as249 of ["video_url", "video_url_h265"]) {
-      let $as250 = mapString($as241, $as249);
-      if ($as250 === "") {
+    let $as252 = episodePage(siteUrl(), $as247, $as251.value);
+    let $as253 = mediaQuality(mapString($as250, "resolution"));
+    let $as254 = mapString($as250, "episode_duration");
+    let $as255 = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test($as254) ? Number($as254) : NaN;
+    let $as256 = [];
+    for (let $as258 of ["video_url", "video_url_h265"]) {
+      let $as259 = mapString($as250, $as258);
+      if ($as259 === "") {
         continue;
       }
-      let $as251 = resolveUrl($as243, $as250);
-      if (!httpAddress($as251) || $as247.some(option => option.url === $as251)) {
+      let $as260 = resolveUrl($as252, $as259);
+      if (!httpAddress($as260) || $as256.some(option => option.url === $as260)) {
         continue;
       }
-      let $as252 = {
-        url: $as251,
-        referer: $as243,
-        quality: $as244
+      let $as261 = {
+        url: $as260,
+        referer: $as252,
+        quality: $as253
       };
-      if ($as246 > 0 && $as246 <= 604800) {
-        $as252.durationMs = Math.floor($as246 * 1e3);
+      if ($as255 > 0 && $as255 <= 604800) {
+        $as261.durationMs = Math.floor($as255 * 1e3);
       }
-      $as247.push($as252);
+      $as256.push($as261);
     }
-    if ($as247.length === 0) {
+    if ($as256.length === 0) {
       throw new Error("\u91CE\u679C\u672A\u63D0\u4F9B\u8BE5\u96C6\u64AD\u653E\u5730\u5740\uFF0C\u8BF7\u91CD\u8BD5\u6216\u786E\u8BA4\u7AD9\u6E90\u6743\u9650");
     }
-    let $as248 = Object.assign({}, $as247[0], {
-      variants: $as247
+    let $as257 = Object.assign({}, $as256[0], {
+      variants: $as256
     });
-    return host.prepareWebMedia($as248, $as8);
+    return host.prepareWebMedia($as257, $as8);
   }
 };
