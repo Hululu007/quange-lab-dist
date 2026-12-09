@@ -1,8 +1,8 @@
-let $as0 = "https://attract.mwfygywc.cc";
+let $as0 = "https://attract.gfbyhxcr.cc";
 let $as1 = "https://ygdj32.com";
-let $as2 = ["https://as.mwfygywc.cc", "https://anyway.mwfygywc.cc", "https://analyze.mwfygywc.cc", "https://attract.wgssxzmb.cc", "https://as.wgssxzmb.cc", "https://anyway.wgssxzmb.cc", "https://analyze.wgssxzmb.cc", "https://attract.ztjhlfwt.cc", "https://attract.ozfhbaep.cc", "https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
-let $as3 = ["yeguo", "attract.mwfygywc.cc", "as.mwfygywc.cc", "anyway.mwfygywc.cc", "analyze.mwfygywc.cc", "attract.wgssxzmb.cc", "as.wgssxzmb.cc", "anyway.wgssxzmb.cc", "analyze.wgssxzmb.cc", "yeguodj.com", "www.yeguodj.com", "ygdj32.com", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "delta.ygrwdsgt.cc", "attract.ztjhlfwt.cc"];
-let $as4 = [".mwfygywc.cc", ".wgssxzmb.cc", ".ukbitjmg.cc", ".ztjhlfwt.cc", ".ocdjlxow.cc", ".ubqrbeyu.cc", ".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
+let $as2 = ["https://attract.mwfygywc.cc", "https://as.gfbyhxcr.cc", "https://as.mwfygywc.cc", "https://anyway.mwfygywc.cc", "https://analyze.mwfygywc.cc", "https://attract.wgssxzmb.cc", "https://as.wgssxzmb.cc", "https://anyway.wgssxzmb.cc", "https://analyze.wgssxzmb.cc", "https://attract.ztjhlfwt.cc", "https://attract.ozfhbaep.cc", "https://as.ozfhbaep.cc", "https://anyway.ozfhbaep.cc", "https://attract.vgbyziuz.cc", "https://as.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
+let $as3 = ["yeguo", "attract.gfbyhxcr.cc", "www.gfbyhxcr.cc", "ygdj33.com", "attract.mwfygywc.cc", "as.mwfygywc.cc", "anyway.mwfygywc.cc", "analyze.mwfygywc.cc", "attract.wgssxzmb.cc", "as.wgssxzmb.cc", "anyway.wgssxzmb.cc", "analyze.wgssxzmb.cc", "yeguodj.com", "www.yeguodj.com", "ygdj32.com", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "delta.ygrwdsgt.cc", "attract.ztjhlfwt.cc"];
+let $as4 = [".gfbyhxcr.cc", ".mwfygywc.cc", ".wgssxzmb.cc", ".ukbitjmg.cc", ".ztjhlfwt.cc", ".ocdjlxow.cc", ".ubqrbeyu.cc", ".ozfhbaep.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
 let $as5 = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 let $as6 = ["theme", "setting", "background", "time", "recommend"];
 let $as7 = 12 * 60 * 60 * 1e3;

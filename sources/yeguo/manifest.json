@@ -1,12 +1,18 @@
 {
   "id": "yeguo",
   "name": "野果",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "分类短剧 · 在线搜索",
   "runtime": "js",
   "api": 1,
   "adult": true,
   "hosts": [
+    "ygdj33.com",
+    "*.gfbyhxcr.cc",
+    "analyze.gfbyhxcr.cc",
+    "anyway.gfbyhxcr.cc",
+    "as.gfbyhxcr.cc",
+    "attract.gfbyhxcr.cc",
     "attract.mwfygywc.cc",
     "as.mwfygywc.cc",
     "anyway.mwfygywc.cc",
@@ -39,6 +45,8 @@
     "search"
   ],
   "aliases": [
+    "ygdj33.com",
+    "attract.gfbyhxcr.cc",
     "ygdj7.com",
     "www.ygdj7.com",
     "ygdj15.com",
@@ -51,6 +59,7 @@
     "www.yeguodj.com"
   ],
   "hostSuffixes": [
+    ".gfbyhxcr.cc",
     ".mwfygywc.cc",
     ".wgssxzmb.cc",
     ".ukbitjmg.cc",
@@ -63,7 +72,7 @@
     ".ubqrbeyu.cc",
     ".ozfhbaep.cc"
   ],
-  "baseUrl": "https://attract.mwfygywc.cc",
+  "baseUrl": "https://attract.gfbyhxcr.cc",
   "allowEmptyCatalog": true,
   "noHostRotation": true,
   "keepDetailEpisodes": true

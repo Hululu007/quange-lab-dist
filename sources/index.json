@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generatedAt": "2026-12-06T04:48:07.740Z",
+  "generatedAt": "2026-12-09T00:16:46.769Z",
   "modules": [
     {
       "id": "huangguo-video",
@@ -59,13 +59,13 @@
     },
     {
       "id": "sorani",
-      "version": "1.0.2",
+      "version": "1.0.5",
       "adult": false,
       "api": 1,
       "sha256": {
-        "manifest.json": "819479010feb90051c5b1904113c1eb538c242653e0ad2d9e12f975d48f7cdce",
-        "main.js": "86a1ffffa9fa74e45165d1d5c9fc615d9925ca279d78c465b3709ab5f73b77d7",
-        "runtime.js": "881841b93c636210f1fb85a2dec68ab268782820c8ed5d09f82d94f544380728"
+        "manifest.json": "1557fc91a889922f4ef3d1450e0d2b2f0a33ed87fb0380f7addbb0b2bef32843",
+        "main.js": "68d81aedb5f6b37c5f8fa3bd7af744a488b6e0c034fbaf98001f0a4290757800",
+        "runtime.js": "39f25fd40f2be08bbaaf9e9fa3841ba091269dfa2fb3140cfa8f4dd56899e417"
       }
     },
     {
@@ -103,13 +103,13 @@
     },
     {
       "id": "yeguo",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "adult": true,
       "api": 1,
       "sha256": {
-        "manifest.json": "39c0fc0782f4d6283290b7b82ef9803e098430925b9ea56d916d7d5f740076ec",
-        "main.js": "ee9c7b3875d25d2e067b1c2b4d3ad96f17b9534e8ade89d95591f45250dc5ef3",
-        "runtime.js": "ecad6bbe852146741861f73af2cebe2c8953831c13d905d49c0dafe5fca78f04"
+        "manifest.json": "6d05bd9b2a2f0f5d9da869945a2dca02a21524251f015427c974426fb1c8dfa6",
+        "main.js": "5c6e73616cc9d58d268bae1782a7f21d4332b170c5ca657605184cccf35d2516",
+        "runtime.js": "eb9b9c471034d8e10248ba0a3ceb35638e6abf5b964873d9271c6ed9cdaa0259"
       }
     },
     {
